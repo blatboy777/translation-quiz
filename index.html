@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Проф перевод — тренажёр</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1c2230;--mut:#6a7285;--acc:#3b5bdb;--ok:#2b9348;--bad:#d00000}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 -apple-system,system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;background:var(--card);box-shadow:0 1px 6px #0002;z-index:5}
+nav{display:flex;overflow-x:auto}nav button{flex:1;min-width:84px;border:0;background:none;padding:12px 6px;font-size:14px;color:var(--mut);border-bottom:3px solid transparent}
+nav button.on{color:var(--acc);border-color:var(--acc);font-weight:600}
+main{max-width:640px;margin:0 auto;padding:14px}
+.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px #0001}
+h2{margin:0 0 8px;font-size:18px}.mut{color:var(--mut);font-size:14px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border:1.5px solid #d5d9e6;border-radius:10px;background:#fff;font-size:15px;color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:#e8f6ec}.opt.bad{border-color:var(--bad);background:#fdeaea}
+.btn{display:inline-block;border:0;border-radius:10px;background:var(--acc);color:#fff;padding:12px 18px;font-size:15px;margin:6px 6px 0 0}
+.btn.sec{background:#e6e9f5;color:var(--acc)}
+.flip{min-height:150px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer}
+.big{font-size:22px;font-weight:700}.expl{margin-top:10px;padding:10px;background:#f1f4ff;border-radius:10px;font-size:14px}
+.bar{height:6px;background:#e1e5f2;border-radius:3px;margin:8px 0}.bar i{display:block;height:100%;background:var(--acc);border-radius:3px}
+select,input{font-size:15px}
+</style></head><body>
+<header><nav id="nav"></nav></header><main id="app"></main>
+<script>
+const MCQ=[
+["What is a \"translation unit\"?",["A single word in the source language.","A grammatical rule used in translation.","A segment of text (word, phrase, sentence, etc.) translated as a single entity.","A cultural reference in the source text."],2],
+["What does \"contextual dependency\" refer to?",["The literal meaning of a word.","The relationship of a word or phrase to its surrounding text or cultural context.","The grammatical structure of a sentence.","The pronunciation of a word."],1],
+["Which type of translation focuses on preserving the meaning and nuances of the original text?",["Literal translation","Semantic translation","Communicative translation","Functional translation"],1],
+["What is the primary goal of \"communicative translation\"?",["To translate word-for-word.","To convey the intended effect on the reader.","To simplify the text for a specific audience.","To focus on grammatical accuracy."],1],
+["Which translation technique is used for translating only key parts of the text?",["Literal translation","Semantic translation","Selective translation","Functional translation"],2],
+["What is \"transcription\"?",["Letter-by-letter adaptation of a foreign word.","Phonetic adaptation of a foreign word.","Borrowing the structure of a foreign phrase.","Explaining the meaning of a word."],1],
+["What is \"transliteration\"?",["Phonetic adaptation of a foreign word.","Letter-by-letter adaptation of a foreign word.","Changing the meaning of a word.","Adding explanations for culturally specific terms."],1],
+["What is a \"calque\"?",["A word or phrase borrowed by translating its components.","A phonetic adaptation of a foreign word.","A grammatical rule used in translation.","A cultural reference in the source text."],0],
+["What does \"semantic modification\" involve?",["Changing the meaning of a word to fit the target language context.","Borrowing the structure of a foreign phrase.","Explaining the meaning of a word.","Letter-by-letter adaptation of a foreign word."],0],
+["What is \"descriptive translation\"?",["Using a phrase or sentence to explain a word that has no direct equivalent.","Changing the meaning of a word.","Borrowing the structure of a foreign phrase.","Phonetic adaptation of a foreign word."],0],
+["What is \"morphological transformation\"?",["Rearranging the structure of a sentence.","Changing the form of a word (e.g., verb conjugation, noun pluralization).","Adding words or phrases to clarify meaning.","Using opposites to convey the same idea."],1],
+["What is \"syntactic transformation\"?",["Changing the form of a word.","Rearranging the structure of a sentence to fit the target language.","Removing redundant or unnecessary words.","Using an opposite word or phrase to convey the same idea."],1],
+["What does \"addition\" refer to in translation?",["Inserting words or phrases to clarify meaning.","Changing the form of a word.","Rearranging the structure of a sentence.","Removing redundant or unnecessary words."],0],
+["What is \"omission\" in translation?",["Inserting words or phrases to clarify meaning.","Changing the form of a word.","Removing redundant or unnecessary words.","Rearranging the structure of a sentence."],2],
+["What is \"antonymic translation\"?",["Changing the form of a word.","Using an opposite word or phrase to convey the same idea.","Rearranging the structure of a sentence.","Inserting words or phrases to clarify meaning."],1],
+["What is a \"metaphor\"?",["A figure of speech comparing two unlike things.","Using words to convey the opposite of their literal meaning.","Puns or clever use of language.","Modifying the text to align with cultural norms."],0],
+["What is \"irony\"?",["A figure of speech comparing two unlike things.","Using words to convey the opposite of their literal meaning.","Puns or clever use of language.","Modifying the text to align with cultural norms."],1],
+["What is \"wordplay\"?",["A figure of speech comparing two unlike things.","Using words to convey the opposite of their literal meaning.","Puns or clever use of language.","Modifying the text to align with cultural norms."],2],
+["What does \"cultural adaptation\" involve?",["A figure of speech comparing two unlike things.","Using words to convey the opposite of their literal meaning.","Modifying the text to align with the cultural norms of the target audience.","Puns or clever use of language."],2],
+["What is \"stylistic equivalence\"?",["A figure of speech comparing two unlike things.","Creating a similar emotional or artistic effect in the target language.","Using words to convey the opposite of their literal meaning.","Modifying the text to align with cultural norms."],1],
+["_____ translation is used to simplify or adapt the text for a specific audience.",["Literal","Semantic","Functional","Communicative"],2],
+["_____ is the letter-by-letter adaptation of a foreign word.",["Transcription","Transliteration","Calque","Semantic modification"],1],
+["Using a phrase or sentence to explain a word that has no direct equivalent is called _____.",["Transcription","Transliteration","Descriptive translation","Semantic modification"],2],
+["A _____ is a word or phrase borrowed by translating its components.",["Transcription","Calque","Transliteration","Descriptive translation"],1],
+["Inserting words or phrases to clarify meaning is called _____.",["Syntactic transformation","Morphological transformation","Addition","Omission"],2],
+["_____ involves modifying the text to align with the cultural norms of the target audience.",["Irony","Metaphor","Cultural adaptation","Wordplay"],2]
+];
+const TERMS=[
+["Translation unit","единица перевода","Отрезок текста (слово, словосочетание, предложение), переводимый как одно целое."],
+["Contextual dependency","контекстуальная зависимость","Связь слова/фразы с окружающим текстом и культурным контекстом."],
+["Semantic translation","семантический перевод","Сохраняет смысл и оттенки оригинала."],
+["Communicative translation","коммуникативный перевод","Главное — передать нужный эффект на читателя."],
+["Literal translation","буквальный перевод","Слово за словом, сохраняя форму оригинала."],
+["Selective translation","выборочный перевод","Переводятся только ключевые части текста."],
+["Functional translation","функциональный перевод","Упрощение/адаптация текста под конкретную аудиторию."],
+["Transcription","транскрипция","Передача ЗВУЧАНИЯ иностранного слова (Washington → Вашингтон)."],
+["Transliteration","транслитерация","Передача НАПИСАНИЯ слова по буквам."],
+["Calque","калька","Слово/выражение, заимствованное переводом его частей (skyscraper → небоскрёб)."],
+["Semantic modification","смысловое изменение","Изменение значения слова под контекст языка перевода (delivered a speech → выступил с речью)."],
+["Descriptive translation","описательный перевод","Объяснение слова без эквивалента фразой/предложением."],
+["Morphological transformation","морфологическая трансформация","Изменение формы слова (время, число, часть речи): Having finished → Закончив."],
+["Syntactic transformation","синтаксическая трансформация","Перестройка структуры предложения под язык перевода."],
+["Addition","добавление","Вставка слов для ясности смысла."],
+["Omission","опущение","Удаление лишних/избыточных слов."],
+["Antonymic translation","антонимический перевод","Передача мысли противоположным словом: Don't forget → Помни."],
+["Metaphor","метафора","Образное сравнение двух разных вещей (Time is a thief)."],
+["Irony","ирония","Слова в значении, противоположном буквальному."],
+["Wordplay","игра слов","Каламбур, остроумное использование языка."],
+["Cultural adaptation","культурная адаптация","Изменение текста под культурные нормы читателя перевода."],
+["Stylistic equivalence","стилистическая эквивалентность","Тот же эмоциональный/художественный эффект в переводе."]
+];
+const TECH=["Calque","Transcription","Transliteration","Semantic modification","Descriptive translation","Morphological transformation","Syntactic transformation","Addition","Omission","Antonymic translation","Metaphor (preserved)","Irony","Stylistic equivalence","Cultural adaptation"];
+const SENT=[
+["The British Prime Minister delivered a speech at the United Nations General Assembly.","Премьер-министр Великобритании выступил с речью на Генеральной Ассамблее ООН.","Semantic modification","delivered a speech → «выступил с речью», а не «доставил речь». Ещё: General Assembly — калька."],
+["The 'Big Apple' is a nickname for New York City.","«Большое Яблоко» — это прозвище Нью-Йорка.","Calque","Прозвище переведено по частям: big + apple."],
+["She wore a 'little black dress' to the party.","На вечеринку она надела маленькое чёрное платье.","Calque","Устойчивый термин моды переведён по компонентам."],
+["The company's CEO announced a new 'green initiative' to reduce carbon emissions.","Генеральный директор компании объявил о новой «зелёной инициативе» по сокращению выбросов углерода.","Calque","green initiative → «зелёная инициатива» по частям."],
+["He ordered a 'Bloody Mary' at the bar.","Он заказал «Кровавую Мэри» в баре.","Calque","Bloody — перевод (кровавая), Mary — имя (транскрипция); в целом калька названия."],
+["Having finished his homework, he went to bed.","Закончив домашнее задание, он лёг спать.","Morphological transformation","Perfect participle → деепричастие."],
+["She is going to visit her grandparents next weekend.","На следующей неделе она собирается навестить бабушку и дедушку.","Addition","grandparents → «бабушку и дедушку»: русский называет обоих."],
+["Time is a thief that steals our youth.","Время — вор, который крадёт нашу молодость.","Metaphor (preserved)","Образ вора понятен и по-русски, метафору сохраняем."],
+["The 'early bird' catches the worm.","Кто рано встаёт, тому Бог даёт.","Stylistic equivalence","Пословица заменена русским эквивалентом с тем же смыслом."],
+["She has a heart of gold.","У неё золотое сердце.","Metaphor (preserved)","Метафора совпадает в обоих языках."],
+["His joke was so dry, it could've been a desert.","Его шутка была настолько сухой, что могла бы превратиться в пустыню.","Irony","Ирония + гипербола, образ сохранён."],
+["Don't forget the meeting.","Помни о встрече.","Antonymic translation","Отрицание заменено утверждением."],
+["skyscraper","небоскрёб","Calque","sky + scraper переведены по частям."],
+["Washington","Вашингтон","Transcription","Передаём звучание."],
+["brunch","поздний завтрак, совмещённый с обедом","Descriptive translation","Эквивалента нет — объясняем фразой."]
+];
+const TRANS=[
+["Set 1","The British Prime Minister delivered a speech at the United Nations General Assembly.","Премьер-министр Великобритании выступил с речью на Генеральной Ассамблее ООН."],
+["Set 1","The 'Big Apple' is a nickname for New York City.","«Большое Яблоко» — это прозвище Нью-Йорка."],
+["Set 1","She wore a 'little black dress' to the party.","На вечеринку она надела маленькое чёрное платье."],
+["Set 1","The company's CEO announced a new 'green initiative' to reduce carbon emissions.","Генеральный директор компании объявил о новой «зелёной инициативе» по сокращению выбросов углерода."],
+["Set 1","He ordered a 'Bloody Mary' at the bar.","Он заказал «Кровавую Мэри» в баре."],
+["Set 2","Having finished his homework, he went to bed.","Закончив домашнее задание, он лёг спать."],
+["Set 2","The book, written by a famous author, became a bestseller.","Книга, написанная известным автором, стала бестселлером."],
+["Set 2","She is going to visit her grandparents next weekend.","На следующей неделе она собирается навестить бабушку и дедушку."],
+["Set 2","The decision was made after careful consideration of all the facts.","Решение было принято после тщательного рассмотрения всех фактов."],
+["Set 2","He runs faster than his brother.","Он бегает быстрее, чем его брат."],
+["Set 3","Time is a thief that steals our youth.","Время — вор, который крадёт нашу молодость."],
+["Set 3","He's as busy as a bee, always buzzing around the office.","Он трудолюбив, как пчела, всегда суетится по офису."],
+["Set 3","The 'early bird' catches the worm.","Кто рано встаёт, тому Бог даёт."],
+["Set 3","She has a heart of gold.","У неё золотое сердце."],
+["Set 3","His joke was so dry, it could've been a desert.","Его шутка была настолько сухой, что могла бы превратиться в пустыню."],
+["Set 4 (selective)","In the heart of London, the Tower of London stands as a symbol of British history. Built in 1078 by William the Conqueror, it has served as a royal palace, prison, and treasury. Today, it houses the Crown Jewels and is a popular tourist attraction.","В самом центре Лондона стоит Лондонский Тауэр — символ британской истории. Построенный в 1078 году Вильгельмом Завоевателем, он служил королевским дворцом, тюрьмой и казнохранилищем. Сегодня здесь хранятся коронные драгоценности, и это популярная туристическая достопримечательность."],
+["Set 4 (simplify)","The Eiffel Tower, an iconic landmark in Paris, was constructed in 1889 for the World's Fair. Standing at 324 meters tall, it was the tallest man-made structure in the world until 1930. Millions of visitors climb its stairs or take the elevator to enjoy panoramic views of the city.","Эйфелева башня — знаменитая достопримечательность Парижа, построенная в 1889 году к Всемирной выставке. Её высота составляет 324 метра, и до 1930 года она была самым высоким рукотворным сооружением в мире. Миллионы посетителей поднимаются по лестнице или на лифте, чтобы насладиться панорамным видом на город."],
+["Set 4 (cultural adaptation)","Thanksgiving is a national holiday in the United States, celebrated on the fourth Thursday of November. Families gather to share a meal, traditionally featuring roasted turkey, stuffing, and pumpkin pie. The holiday traces its origins to a 1621 harvest feast shared by Pilgrims and Native Americans.","День Благодарения — национальный праздник в США, который отмечается в четвёртый четверг ноября. Семьи собираются за общим столом, где традиционно подают запечённую индейку, фаршированную птицу и тыквенный пирог. Праздник берёт начало с урожайного пира 1621 года, который пилигримы разделили с коренными американцами."],
+["Set 4 (functional)","Shakespeare's 'Romeo and Juliet' is a timeless tragedy about two young lovers from feuding families. Their secret marriage and eventual deaths reconcile their families, but the play remains a cautionary tale about the dangers of hatred and impulsiveness.","«Ромео и Джульетта» Шекспира — это вечная трагедия о двух молодых влюблённых из враждующих семей. Их тайный брак и последующая смерть примиряют семьи, но пьеса остаётся предостережением об опасности ненависти и импульсивности."],
+["Set 4 (key details)","The Great Wall of China, one of the most impressive architectural feats in history, stretches over 13,000 miles. Built over centuries to protect against invasions, it is now a UNESCO World Heritage Site and a symbol of China's enduring strength.","Великая Китайская стена — одно из самых впечатляющих архитектурных достижений в истории, её длина превышает 13 000 миль. Построенная на протяжении веков для защиты от вторжений, сегодня она является объектом Всемирного наследия ЮНЕСКО и символом непреходящей силы Китая."]
+];
+const $=s=>document.querySelector(s),app=$('#app');
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const tabs=[["quiz","Тест"],["cards","Термины"],["tech","Приёмы"],["tr","Перевод"]];
+function nav(on){$('#nav').innerHTML=tabs.map(t=>`<button class="${t[0]==on?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('')}
+function go(t){nav(t);({quiz:quiz,cards:cards,tech:tech,tr:trans})[t]()}
+let Q,qi,sc;
+function quiz(){Q=sh(MCQ).slice(0,10);qi=0;sc=0;qnext()}
+function qnext(){
+ if(qi>=Q.length){app.innerHTML=`<div class="card"><h2>Готово: ${sc} из ${Q.length}</h2><p class="mut">${sc>=9?'Отлично!':sc>=7?'Хорошо, повтори ошибки.':'Повтори термины на вкладке «Термины».'}</p><button class="btn" onclick="quiz()">Ещё раз (10 новых)</button></div>`;return}
+ const q=Q[qi],o=sh(q[1].map((t,i)=>[t,i==q[2]]));
+ app.innerHTML=`<div class="card"><div class="mut">Вопрос ${qi+1} из ${Q.length}</div><div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><h2>${q[0]}</h2>${o.map((x,i)=>`<button class="opt" data-ok="${x[1]}" onclick="qans(this)">${x[0]}</button>`).join('')}<div id="fb"></div></div>`}
+function qans(b){const all=[...document.querySelectorAll('.opt')];all.forEach(x=>{x.disabled=true;if(x.dataset.ok=='true')x.classList.add('ok')});
+ if(b.dataset.ok=='true')sc++;else b.classList.add('bad');
+ $('#fb').innerHTML='<button class="btn" onclick="qi++;qnext()">Дальше</button>'}
+let ci=0,cd=[],cflip=false;
+function cards(){cd=sh(TERMS);ci=0;cflip=false;cshow()}
+function cshow(){const t=cd[ci];app.innerHTML=`<div class="card"><div class="mut">${ci+1} / ${cd.length} · нажми на карточку</div></div><div class="card flip" onclick="cflip=!cflip;cshow()">${cflip?`<div class="big">${t[1]}</div><p>${t[2]}</p>`:`<div class="big">${t[0]}</div>`}</div><button class="btn sec" onclick="ci=(ci-1+cd.length)%cd.length;cflip=false;cshow()">Назад</button><button class="btn" onclick="ci=(ci+1)%cd.length;cflip=false;cshow()">Дальше</button>`}
+let S,si,ss;
+function tech(){S=sh(SENT);si=0;ss=0;tnext()}
+function tnext(){
+ if(si>=S.length){app.innerHTML=`<div class="card"><h2>Готово: ${ss} из ${S.length}</h2><button class="btn" onclick="tech()">Ещё раз</button></div>`;return}
+ const s=S[si];app.innerHTML=`<div class="card"><div class="mut">${si+1} из ${S.length}. Какой приём использован?</div><div class="bar"><i style="width:${si/S.length*100}%"></i></div><p class="big" style="font-size:18px">${s[0]}</p><p>→ ${s[1]}</p><select id="sel" style="width:100%;padding:10px;margin:6px 0"><option value="">Выбери приём…</option>${TECH.map(t=>`<option>${t}</option>`).join('')}</select><button class="btn" onclick="tans()">Проверить</button><div id="fb"></div></div>`}
+function tans(){const v=$('#sel').value;if(!v)return;const s=S[si],ok=v==s[2];if(ok)ss++;
+ $('#fb').innerHTML=`<div class="expl"><b style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'Верно':'Неверно'}</b>. Правильно: <b>${s[2]}</b>.<br>${s[3]}</div><button class="btn" onclick="si++;tnext()">Дальше</button>`;$('#sel').disabled=true}
+let ti=0;
+function trans(){ti=0;tshow(false)}
+function tshow(open){const t=TRANS[ti];app.innerHTML=`<div class="card"><div class="mut">${t[0]} · ${ti+1} / ${TRANS.length}</div><p class="big" style="font-size:18px">${t[1]}</p><p class="mut">Переведи вслух или в заметках, потом открой ключ.</p>${open?`<div class="expl"><b>Ключ:</b><br>${t[2]}</div>`:`<button class="btn" onclick="tshow(true)">Показать перевод</button>`}</div><button class="btn sec" onclick="ti=(ti-1+TRANS.length)%TRANS.length;tshow(false)">Назад</button><button class="btn" onclick="ti=(ti+1)%TRANS.length;tshow(false)">Дальше</button>`}
+go('quiz');
+</script></body></html>
